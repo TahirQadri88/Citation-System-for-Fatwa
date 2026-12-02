@@ -1,7 +1,7 @@
 // Masaadir Service Worker
 // Caches the app shell for offline access and fast loading
 
-const CACHE_NAME = 'masaadir-v1';
+const CACHE_NAME = 'masaadir-v2';
 const APP_SHELL = [
     '/',
     '/index.html',

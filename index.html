@@ -961,11 +961,7 @@
             const storedUser = localStorage.getItem('islamic_citation_current_user_v9');
             if(storedUser) currentUser = JSON.parse(storedUser);
 
-            const storedAdmins = localStorage.getItem('islamic_citation_admins_v9');
-            if(storedAdmins) admins = JSON.parse(storedAdmins) || [{ username: 'Tahir', pwd: '7869' }];
-            const storedManagers = localStorage.getItem('islamic_citation_managers_v1');
-            if(storedManagers) managers = JSON.parse(storedManagers) || [];
-
+            // admins and managers come from Firestore onSnapshot — not localStorage
             // v10: reset format order so رقم now appears before جلد/صفحه by default
             const storedFmt = localStorage.getItem('islamic_citation_format_v10');
             if(storedFmt) formatSettings = JSON.parse(storedFmt);
@@ -979,8 +975,7 @@
 
         function saveLocalData() {
             localStorage.setItem('islamic_citation_current_user_v9', JSON.stringify(currentUser));
-            localStorage.setItem('islamic_citation_admins_v9', JSON.stringify(admins));
-            localStorage.setItem('islamic_citation_managers_v1', JSON.stringify(managers));
+            // admins and managers are saved to Firestore, not localStorage
             localStorage.setItem('islamic_citation_format_v10', JSON.stringify(formatSettings));
         }
 
